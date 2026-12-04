@@ -49,8 +49,26 @@ def restock_item(name, amount):
     inventory[name]["stock"] += amount
     print(f"Added {amount} {name}.")
 
+# Add a new item to the inventory
+def add_item(name, price, stock):
+    if name == "":
+        print("Name cannot be empty.")
+        return
+
+    if name in inventory:
+        print(f"{name} already exists.")
+        return
+
+    if price <= 0:
+        print("Price must be more than 0.")
+        return
+
+    inventory[name] = {"price": price, "stock": stock}
+    print(f"Added new item: {name}.")
+    
+# Main menu: repeats until the user chooses 5
 while True:
-    print("\n1. Show  2. Sell  3. Restock  4. Quit")
+    print("\n1. Show  2. Sell  3. Restock  4. Add item  5. Quit")
     choice = input("Choose: ")
 
     if choice == "1":
@@ -66,7 +84,15 @@ while True:
         else:
             restock_item(name, int(amount))
     elif choice == "4":
+        name = input("New item name: ").strip().lower()
+        price = input("Price: ")
+        stock = input("Stock: ")
+        if not price.isdecimal() or not stock.isdecimal():
+            print("Please enter whole numbers.")
+            continue
+        add_item(name, int(price), int(stock))
+    elif choice == "5":
         save_inventory()
         break
     else:
-        print("Please choose 1-4.")
+        print("Please choose 1-5.")
