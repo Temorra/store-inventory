@@ -1,0 +1,10 @@
+{
+    "water": {
+        "price": 1000,
+        "stock": 18
+    },
+    "ramen": {
+        "price": 1500,
+        "stock": 10
+    }
+}

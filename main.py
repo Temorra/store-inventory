@@ -1,7 +1,20 @@
+import json
+import os
+
 inventory = {
     "water": {"price": 1000, "stock": 20},
     "ramen": {"price": 1500, "stock": 10},
 }
+
+FILE_NAME = "inventory.json"
+
+if os.path.exists(FILE_NAME):
+    with open(FILE_NAME, "r", encoding="utf-8") as file:
+        inventory = json.load(file)
+
+def save_inventory():
+    with open(FILE_NAME, "w", encoding="utf-8") as file:
+        json.dump(inventory, file, indent=4)
 
 def show_items():
     for name, info in inventory.items():
@@ -53,6 +66,7 @@ while True:
         else:
             restock_item(name, int(amount))
     elif choice == "4":
+        save_inventory()
         break
     else:
         print("Please choose 1-4.")
