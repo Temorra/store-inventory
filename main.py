@@ -26,15 +26,12 @@ def sell_item(name, amount):
     if name not in inventory:
         print(f"Sorry, we don't sell {name}.")
         return
-
     if amount <= 0:
         print("Amount must be more than 0.")
         return
-
     if amount > inventory[name]["stock"]:
         print(f"Not enough {name} in stock.")
         return
-
     inventory[name]["stock"] -= amount
     total = inventory[name]["price"] * amount
     print(f"Sold {amount} {name} for {total} won.")
@@ -43,29 +40,23 @@ def restock_item(name, amount):
     if name not in inventory:
         print(f"Sorry, we don't sell {name}.")
         return
-
     if amount <= 0:
         print("Amount must be more than 0.")
         return
-
     inventory[name]["stock"] += amount
     print(f"Added {amount} {name}.")
-
 
 # Add a new item to the inventory
 def add_item(name, price, stock):
     if name == "":
         print("Name cannot be empty.")
         return
-
     if name in inventory:
         print(f"{name} already exists.")
         return
-
     if price <= 0:
         print("Price must be more than 0.")
         return
-
     inventory[name] = {"price": price, "stock": stock}
     print(f"Added new item: {name}.")
 
