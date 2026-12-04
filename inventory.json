@@ -10,9 +10,5 @@
     "fruit": {
         "price": 1050,
         "stock": 14
-    },
-    "5": {
-        "price": 4,
-        "stock": 3
     }
 }

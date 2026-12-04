@@ -60,9 +60,23 @@ def add_item(name, price, stock):
     inventory[name] = {"price": price, "stock": stock}
     print(f"Added new item: {name}.")
 
+# Remove an item from the inventory
+def remove_item(name):
+    if name not in inventory:
+        print(f"Sorry, we don't sell {name}.")
+        return
+
+    confirm = input(f"Remove {name}? (y/n): ").strip().lower()
+    if confirm != "y":
+        print("Cancelled.")
+        return
+
+    del inventory[name]
+    print(f"Removed {name}.")
+
 # Main menu: repeats until the user chooses 5
 while True:
-    print("\n1. Show  2. Sell  3. Restock  4. Add item  5. Quit")
+    print("\n1. Show  2. Sell  3. Restock  4. Add item  5. Remove item  6. Quit")
     choice = input("Choose: ")
 
     if choice == "1":
@@ -86,7 +100,10 @@ while True:
             continue
         add_item(name, int(price), int(stock))
     elif choice == "5":
+        name = input("Item to remove: ").strip().lower()
+        remove_item(name)
+    elif choice == "6":
         save_inventory()
         break
     else:
-        print("Please choose 1-5.")
+        print("Please choose 1-6.")
