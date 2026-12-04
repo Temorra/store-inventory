@@ -7,6 +7,7 @@ A command-line inventory program for a small store, written in Python.
 - Sell and restock items
 - Input checks (unknown item, invalid amount, not enough stock)
 - Saves inventory to a JSON file on quit
+- Add new items
 
 ## How to run
 ```
